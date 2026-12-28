@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hex trainer</title>
+<meta name="claude:search" content="Hex trainer: a playable 11x11 Hex board game (connection game, also called Nash or Con-tac-tix) with five bots and a coach. The player gets best-move suggestions with win chances and reasons, lessons, win-by-force puzzles, game review with a win-chance graph, and progress tracking. Red and blue stones on a mustard yellow table.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn to master 11x11 Hex: play bots, see the best move with its win chance and the reason, take lessons, solve puzzles and review your games.">
+<meta name="theme-color" content="#f2c14b" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#241c10" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><a class="logo" href="#play"><svg viewBox="-1 -1 2 2" aria-hidden="true"><path d="M0-.95.82-.47V.47L0 .95-.82.47V-.47Z" fill="var(--ink)"/><circle cx="-.26" cy="-.1" r=".34" fill="var(--red)"/><circle cx=".3" cy=".2" r=".34" fill="var(--blue)"/></svg>Hex trainer</a>
+<nav aria-label="Main"><a href="#play">Play</a><a href="#learn">Learn</a><a href="#puzzles">Puzzles</a><a href="#progress">Progress</a></nav></header>
+<main>
+<section id="v-play" hidden>
+  <div class="table">
+    <div class="boardbox"><div id="bar" class="bar" aria-live="polite"></div><div id="board" class="board"></div><div id="acts" class="acts"></div></div>
+    <div id="layers" class="layers" aria-label="Show on the board"></div>
+    <aside>
+      <div id="coach" class="card coach" aria-live="polite"></div>
+      <div id="graph" class="card" hidden></div>
+    </aside>
+  </div>
+</section>
+<section id="v-learn" hidden></section>
+<section id="v-puzzles" hidden></section>
+<section id="v-progress" hidden></section>
+</main>
+<dialog id="dlg"></dialog>
+<script src="engine.js"></script><script src="lessons.js"></script><script src="puzzles.js"></script><script src="app.js"></script>
+</body></html>

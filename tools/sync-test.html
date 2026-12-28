@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><base href="../"><meta charset="utf-8">
+<title>Hex trainer</title>
+<meta name="claude:search" content="Hex trainer: a playable 11x11 Hex board game (connection game, also called Nash or Con-tac-tix) with five bots and a coach. The player gets best-move suggestions with win chances and reasons, lessons, win-by-force puzzles, game review with a win-chance graph, and progress tracking. Red and blue stones on a mustard yellow table.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><a class="logo" href="#play"><svg viewBox="-1 -1 2 2" aria-hidden="true"><path d="M0-.95.82-.47V.47L0 .95-.82.47V-.47Z" fill="var(--ink)"/><circle cx="-.26" cy="-.1" r=".34" fill="var(--red)"/><circle cx=".3" cy=".2" r=".34" fill="var(--blue)"/></svg>Hex trainer</a>
+<nav aria-label="Main"><a href="#play">Play</a><a href="#learn">Learn</a><a href="#puzzles">Puzzles</a><a href="#progress">Progress</a></nav></header>
+<main>
+<section id="v-play" hidden>
+  <div class="table">
+    <div class="boardbox"><div id="bar" class="bar" aria-live="polite"></div><div id="board" class="board"></div><div id="acts" class="acts"></div></div>
+    <div id="layers" class="layers" aria-label="Show on the board"></div>
+    <aside>
+      <div id="coach" class="card coach" aria-live="polite"></div>
+      <div id="graph" class="card" hidden></div>
+    </aside>
+  </div>
+</section>
+<section id="v-learn" hidden></section>
+<section id="v-puzzles" hidden></section>
+<section id="v-progress" hidden></section>
+</main>
+<dialog id="dlg"></dialog>
+<script>
+// Stand-in for the artifact store: starts with progress saved by another device.
+localStorage.clear(); localStorage.setItem('hex-trainer', JSON.stringify({games:[{t:2,t2:2,lv:0,won:1,n:30,avg:.02,h:0,tags:[]}],lessons:{goal:1},puz:{},mis:[],set:{}}));
+window.store={games:[{t:1,t2:1,lv:1,won:0,n:40,avg:.1,h:0,tags:['must']}],lessons:{goal:3,bridge:4},puz:{p1:{ok:1,t:5,done:1}},mis:[]}; window.writes=0;
+const subs=[]; const snap=()=>({exists:true,metadata:{fromCache:false},data:()=>Object.freeze(Object.fromEntries(Object.entries(JSON.parse(JSON.stringify(window.store))).reverse()))});
+window.claude={use:async n=>n==='user'?{id:async()=>'me'}:{doc:p=>(window.docPath=p,{onSnapshot:f=>{subs.push(f);setTimeout(()=>f(snap()),50)},set:async d=>{window.writes++;window.store=JSON.parse(JSON.stringify(d));setTimeout(()=>subs.forEach(f=>f(snap())),20)}})}};
+</script><script src="engine.js"></script><script src="lessons.js"></script><script src="puzzles.js"></script><script src="app.js"></script>
+</body></html>
