@@ -1,4 +1,5 @@
 # Hex trainer
+<img width="1641" height="892" alt="image" src="https://github.com/user-attachments/assets/9986b933-9739-474d-ba5a-df3863e9857c" />
 
 A web app that teaches you to master 11×11 Hex. Play it at **https://gouthamchoudary.github.io/hex-trainer/**
 
